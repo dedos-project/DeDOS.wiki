@@ -1,4 +1,4 @@
-## **DataPlane Profiler**
+# **DataPlane Profiler**
 
 The dataplane profiler records event timestamps from the viewpoint of each queue item as it moves through various MSUs on the DeDoS runtime. It supports the following events defined as enum in `include/data_plane_profiling.h`
 
