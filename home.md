@@ -1,4 +1,4 @@
-**DataPlane Profiler**
+## **DataPlane Profiler**
 
 The dataplane profiler records event timestamps from the viewpoint of each queue item as it moves through various MSUs on the DeDoS runtime. It supports the following events defined as enum in `include/data_plane_profiling.h`
 
@@ -13,9 +13,9 @@ typedef enum {
 } enum_dataplane_op_id;
 ```
 
-**Using Dataplane Profiler**
+## **Using Dataplane Profiler**
 
-**Changes required in code**
+*__Changes required in code__*
 
 The runtime automatically adds `ENQUEUE` and `DEQUEUE` events when calling queue enqueue and dequeue functions. The additions that are required by MSU authors are following:
 
@@ -42,3 +42,10 @@ The runtime automatically adds `ENQUEUE` and `DEQUEUE` events when calling queue
 #endif
 ```
 5.  Log `DEDOS_EXIT` event wherever in your data-flow, data exits the DeDoS system and sends out the response. e.g. this would be after the `send()` function called on client socket.
+
+
+*__Compiling DeDoS with Data-plane profiling enabled__*
+
+Just enable DATAPLANE_PROFILING while doing make. By default DATAPLANE_PROFILING is **disabled.**
+
+`make DATAPLANE_PROFILING=1`
