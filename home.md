@@ -64,5 +64,5 @@ Each runtime generates a `dataplane_profile.log` file under `runtime/` dir conta
 
 Use the script `benchmarking/plot_utils/graph_dp.py` for plotting `dataplane_profile.log`:
 
-`python graph_dp.py <dataplane_log_file> <graph_caption> <output_graph> yscale[linear|log] <sample_size>`
+`Usage: python graph_dataplane_log.py <dataplane_log_file> <graph_caption> <output_graph> <sample_size>`
 
