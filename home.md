@@ -19,6 +19,8 @@ typedef enum {
 
 The runtime automatically adds `ENQUEUE` and `DEQUEUE` events when calling queue enqueue and dequeue functions. The additions that are required by MSU authors are following:
 
+0.  Include `data_plane_profiling.h` in your source file.
+`#include "data_plane_profiling.h"`
 1.  Assign `request_id` to incoming data when it enters the DeDoS system. Since DeDoS works on queue item, at any entry point to DeDoS it stores the received data in a queue_item. Wherever this is done for your data flow, the following needs to be added. e.g. At any `recv()` poll that reads from an accepted socket. (you can skip tracking the entry in `check_comm_sockets()` since it only accepts a new connection and there is no actual data transfer involved. 
 
 2.  Call log_dp_event() to log the DEDOS_ENTRY event.
@@ -49,3 +51,18 @@ The runtime automatically adds `ENQUEUE` and `DEQUEUE` events when calling queue
 Just enable DATAPLANE_PROFILING while doing make. By default DATAPLANE_PROFILING is **disabled.**
 
 `make DATAPLANE_PROFILING=1`
+
+### *__Running DeDoS with Data-plane profiling__*
+
+The command line take only 1 optional argument, i.e. the tagging probability for each request. This tells the runtime to track a request with that probability. This implemented inside `get_request_id()` function that, in case it decides not to track the item, returns 0 as the request id, (because `request_id` is `unsigned long int`. Defaults to 1.0
+
+e.g. `sudo ./rt -j baremetal_dfgs/two_runtimes/baremetal_dfg_two_runtimes_5msus.json -i 1 -w 9000 --prof-tag-probability=0.3`
+
+Each runtime generates a `dataplane_profile.log` file under `runtime/` dir containing all the log information.
+
+### *__Visualizing Data-plane profiling data__*
+
+Use the script `benchmarking/plot_utils/graph_dp.py` for plotting `dataplane_profile.log`:
+
+`python graph_dp.py <dataplane_log_file> <graph_caption> <output_graph> yscale[linear|log] <sample_size>`
+
