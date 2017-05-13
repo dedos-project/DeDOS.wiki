@@ -15,7 +15,7 @@ typedef enum {
 
 ## **Using Dataplane Profiler**
 
-*__Changes required in code__*
+### *__Changes required in code__*
 
 The runtime automatically adds `ENQUEUE` and `DEQUEUE` events when calling queue enqueue and dequeue functions. The additions that are required by MSU authors are following:
 
@@ -44,7 +44,7 @@ The runtime automatically adds `ENQUEUE` and `DEQUEUE` events when calling queue
 5.  Log `DEDOS_EXIT` event wherever in your data-flow, data exits the DeDoS system and sends out the response. e.g. this would be after the `send()` function called on client socket.
 
 
-*__Compiling DeDoS with Data-plane profiling enabled__*
+### *__Compiling DeDoS with Data-plane profiling enabled__*
 
 Just enable DATAPLANE_PROFILING while doing make. By default DATAPLANE_PROFILING is **disabled.**
 
