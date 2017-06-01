@@ -108,7 +108,7 @@ struct msu_endpoint *get_shortest_queue_endpoint(struct route_set *routes, uint3
 /** Returns the endpoint with the MSU ID equal to the supplied argument. If N/A, returns NULL */
 struct msu_endpoint *get_endpoint_by_id(struct route_set *routes, int msu_id);
 /** Returns the endpoint with the given index, or NULL if index > length(routes) */
-strict msu_endpoint *get_endpoint_by_index(struct route_set *routes, int index)
+struct msu_endpoint *get_endpoint_by_index(struct route_set *routes, int index)
 ```
 
 Routes may only be accessed using these functions, as the `struct routing_table` definition is kept private in `routing.c` (as opposed to `routing.h`). This is necessary to adhere to the locks that are kept on that table.
