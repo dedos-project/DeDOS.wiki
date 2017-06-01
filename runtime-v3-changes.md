@@ -93,18 +93,17 @@ At the core of the routing object is the `struct routing_table` which contains a
 Each route has a single routing table. MSUs may have several target routes, and routes may belong to several MSUs. This is accomplished with the `struct route_set`. 
 
 The `struct generic_msu`s field `struct route_set *routes` may contain multiple routes. The route associated with a given MSU type ID can be retrieved with 
-```C
+```c
 get_type_from_route_set(struct route_set **routes, int type_id);
 ```
 Which will return the `struct route_set *` that contains routes with the given `type_id` if they exist in that route_set, otherwise NULL.
 
 There are four functions to access individual members of a route_set:
-```C
+```c
 /** Key-based routing, as defined above */
 struct msu_endpoint *get_route_endpoint(struct route_set *routes, uint32_t key);
 /** Returns the (local) endpoint in routes that has the shortest queue. 
-* If multiple elements share a queue length, uses the key to determine which to return
-*/
+* If multiple elements share a queue length, uses the key to determine which to return*/
 struct msu_endpoint *get_shortest_queue_endpoint(struct route_set *routes, uint32_t key);
 /** Returns the endpoint with the MSU ID equal to the supplied argument. If N/A, returns NULL */
 struct msu_endpoint *get_endpoint_by_id(struct route_set *routes, int msu_id);
