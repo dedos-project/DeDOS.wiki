@@ -1,6 +1,6 @@
 Update to runtime v3 includes a minor addition to logging, a minor change to the build system, and a major change to the routing mechanism.
 
-== Minor logging addition ==
+## *Minor logging addition*
 
 Log levels are now defined in Makefiles rather than in `logging.h`, so it is not necessary to modify `logging.h` to change the verbosity. Simply modify the list of logs in the Makefile to include/exclude the desired log levels:
 ```Makefile
@@ -27,7 +27,7 @@ Then in the code:
 log_custom(MY_LOG_LEVEL, "I am logging something");
 ```
 
-== Structural changes to build system ==
+## *Structural changes to build system*
 The build system has been separated into three directories:
 * global_controller
 * runtime
@@ -39,7 +39,7 @@ A top-level makefile was added to the repo which will descend into all three dir
 
 The directory `common/src` has been added to the include path, so (e.g.) logging can be included with just `#include "logging.h"`
 
-=Major changes to routing=
+# *Major changes to routing*
 
 To summarize:
 
@@ -47,11 +47,11 @@ On entry into DeDos, a queue item should now be assigned an ID by the entry MSU.
 
 Information about routes are now stored in a routing object which is managed by the main thread. The routing tables are protected with a read-write lock, so multiple MSUs can read the route information simultaneously, and cannot read it when it is being updated by the main thread. 
 
-=== Key assignment ===
+### *Key assignment *
 
 A field `generate_id` has been added to the `struct msu_type`. `generate_id` is a pointer to a function which accepts the `struct generic_msu` and the `struct queue_item`, and should return an ID which will be assigned to that queue item and used for routing decisions throughout DeDos.
 
-=== Key-based routing ===
+### *Key-based routing*
 
 When assigning an MSU as a destination, the maximum key that will be routed to that MSU must also be supplied. The routing decision is made in the following way:
 * The queue-item's key is modulo'd by the maximum key associated with that route
@@ -65,8 +65,7 @@ MSU | KEY
  3  |  35
 ```
 and a queue-item had key 68. The queue-item's value for this route would be `68 % 35 = 33`, so the queue item would be routed to MSU 3.
-
-=== CLI & JSON ===
+### *CLI & JSON*
 
 The global controller's CLI, and the preload's JSON have been modified for the new routing structure. 
 
@@ -87,7 +86,7 @@ The `routing` list in each MSU now contains the route IDs rather than the destin
 
 *`cfg_generator/dfg_from_yml.py` and `cfg_generator/cfg_from_yml.py` are capable of producing the new cfg/dfg files from existing yml configurations *  
 
-=== Routing object ===
+### *Routing object*
 
 At the core of the routing object is the `struct routing_table` which contains a list of the possible destination MSUs and their associated key-ranges.
 
