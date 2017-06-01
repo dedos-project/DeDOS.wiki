@@ -47,7 +47,7 @@ On entry into DeDos, a queue item should now be assigned an ID by the entry MSU.
 
 Information about routes are now stored in a routing object which is managed by the main thread. The routing tables are protected with a read-write lock, so multiple MSUs can read the route information simultaneously, and cannot read it when it is being updated by the main thread. 
 
-### *Key assignment *
+### *Key assignment*
 
 A field `generate_id` has been added to the `struct msu_type`. `generate_id` is a pointer to a function which accepts the `struct generic_msu` and the `struct queue_item`, and should return an ID which will be assigned to that queue item and used for routing decisions throughout DeDos.
 
@@ -84,7 +84,7 @@ The JSON structure has also been modified to define a list of per-runtime routes
 
 The `routing` list in each MSU now contains the route IDs rather than the destination MSU IDs
 
-*`cfg_generator/dfg_from_yml.py` and `cfg_generator/cfg_from_yml.py` are capable of producing the new cfg/dfg files from existing yml configurations *  
+* `cfg_generator/dfg_from_yml.py` and `cfg_generator/cfg_from_yml.py` are capable of producing the new cfg/dfg files from existing yml configurations *  
 
 ### *Routing object*
 
