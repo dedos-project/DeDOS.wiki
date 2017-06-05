@@ -3,7 +3,7 @@ Update to runtime v3 includes a minor addition to logging, a minor change to the
 ## *Minor logging addition*
 
 Log levels are now defined in Makefiles rather than in `logging.h`, so it is not necessary to modify `logging.h` to change the verbosity. Simply modify the list of logs in the Makefile to include/exclude the desired log levels:
-```Makefile
+```Make
 LOGS = \
        DEBUG \
        INFO \
@@ -17,13 +17,20 @@ The `CUSTOM` log level allows for defining new log levels for individual compone
 
 Simply add your desired log level to `LOGS` in the makefile, then use `log_custom(LEVEL, fmt, ...)` to utilize the new log level. E.g.:
 
-```Makefile
+```Make
 LOGS = \
        MY_LOG_LEVEL\
        CUSTOM
 ```
 Then in the code:
-```C
+```c
+// At the top of the .c file:
+
+#ifndef MY_LOG_LEVEL
+#define MY_LOG_LEVEL 0
+#endif 
+
+// In the code
 log_custom(MY_LOG_LEVEL, "I am logging something");
 ```
 
