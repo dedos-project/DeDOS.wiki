@@ -67,6 +67,7 @@ To add to the list of MSUs, include the following code:
 #else
 // This is important so that things will still compile
 #define YOUR_GROUP_MSUS
+#endif
 ```
 
 Then finally, at the bottom of the file, add your group definition to the list of MSU types defined.
