@@ -8,7 +8,9 @@ recieve(struct local_msu *self, struct msu_msg *msg)
 
 The MSU may perform any action is likes with the received message. Three actions exist which warrant particular explanation.
 1) Retrieving of state
+
 2) Sending to the next MSU
+
 3) Freeing MSU messages
 
 ## State retrieval
@@ -26,7 +28,7 @@ void *msu_get_state(struct local_msu *msu, struct msu_msg_key *key, size_t *size
 int msu_free_state(struct local_msu *msu, struct msu_msg_key *key);
 ```
 
-The `key` variable in each function refers to the message's header, accessed via `msg->hdr->key`. These states are unique to an MSU's instance and the specifically mentioned key.
+The `key` variable in each function refers to the message's header, accessed via `msg->hdr.key`. These states are unique to an MSU's instance and the specifically mentioned key.
 
 More information to come...
 
@@ -53,6 +55,4 @@ seed_msg_key(&my_struct, sizeof(my_struct), &key);
 ## Freeing MSU messages
 Note when creating an MSU that any data created within that MSU is not automatically freed. This means that if a message is created in one MSU, then passed to a second, the second MSU must explicitly free the message's data when appropriate.
 
-Furthermore, though the message header is created in the `init_call_*` functions, it cannot be assumed that the header is able to be freed after a call is complete. For this reason, if you are the last MSU in a chain to use a header, you must *explicitly* free that header before the MSU's receive function exits.
-
-That said, destruction of the `msu_msg` is handled automatically, and MSUs should _never_ free the msu message itself (only the associated header, when appropriate) 
+That said, destruction of the `msu_msg` (including `msg.hdr`) is handled automatically, and MSUs should _never_ free the msu message itself.
