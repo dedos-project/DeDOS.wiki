@@ -7,11 +7,9 @@ recieve(struct local_msu *self, struct msu_msg *msg)
 ```
 
 The MSU may perform any action is likes with the received message. Three actions exist which warrant particular explanation.
-1) Retrieving of state
-
-2) Sending to the next MSU
-
-3) Freeing MSU messages
+1.  Retrieving of state
+2.  Sending to the next MSU
+3.  Freeing MSU messages
 
 ## State retrieval
 MSU state comes 3 forms.
@@ -41,9 +39,9 @@ When an MSU has completed its execution, it may optionally want to call another 
 
 These functions come in two varieties:
 
-1) `call_*` functions, which accept a message header. These are meant to be called to continue a chain of MSU calls associated with a single message. This maintains the message's header, and adds to the list of MSUs that have accessed that specific message.
+1.  `call_*` functions, which accept a message header. These are meant to be called to continue a chain of MSU calls associated with a single message. This maintains the message's header, and adds to the list of MSUs that have accessed that specific message.
 
-2) `init_call_*` functions, which accept a message key. These functions are meant to be used when a message *first* enters the system, to do the initial call of an MSU. To call these, first generate the key that is to be associated with the message. Note that the key is *copied* once in the function, so a locally-scoped key is fine.
+2.  `init_call_*` functions, which accept a message key. These functions are meant to be used when a message *first* enters the system, to do the initial call of an MSU. To call these, first generate the key that is to be associated with the message. Note that the key is *copied* once in the function, so a locally-scoped key is fine.
 
 See [MSU message keys](MSU message keys) for information on how to create a message key.
 
