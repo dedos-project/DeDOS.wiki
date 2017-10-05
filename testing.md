@@ -2,6 +2,8 @@ DeDos provides a unit testing framework to test functionality and memory-leaks i
 
 Unit testing relies on the [Check](https://libcheck.github.io/check/) framework, and utilizes a subset of its test-case and assert functionality.
 
+Tests are run with `make test`, `make runtime-test` or `make global_controller-test`
+
 # Setting up tests
 
 #### Placement
