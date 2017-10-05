@@ -16,11 +16,14 @@ The MSU may perform any action is likes with the received message. Three actions
 ## State retrieval
 MSU state comes 3 forms.
 
-First, type-specific state. Such state can be initialized in the `init_type` msu_type function, which will be called only once, on initialization of the runtime. This state should simply be stored in a static variable within the msu's source code.
+#### Type-scope state
+Type-scope state can be initialized in the `init_type` msu_type function, which will be called only once, on initialization of the runtime. This state should simply be stored in a static variable within the msu's source code.
 
-Second, MSU-instance state. Such state is accessible through `self->msu_state`, and is particular to an instance of an MSU. This state can be instantiated in the `init()` msu_type function.
+#### MSU-instance state
+MSU-instance is accessible through `self->msu_state`, and is particular to an instance of an MSU. This state can be instantiated in the `init()` msu_type function.
 
-Finally, MSU-message state. This is state which is specific to an msu message key, and should be stored over the lifetime of a request. This state can be interacted with through three functions (declared in `src/runtime/msu_state.h`)
+#### MSU-message state
+MSU-message state is state which is specific to an msu message key, and should be stored over the lifetime of a request. This state can be interacted with through three functions (declared in `src/runtime/msu_state.h`)
 
 ```c
 void *msu_init_state(struct local_msu *msu, struct msu_msg_key *key, size_t size);
@@ -28,9 +31,9 @@ void *msu_get_state(struct local_msu *msu, struct msu_msg_key *key, size_t *size
 int msu_free_state(struct local_msu *msu, struct msu_msg_key *key);
 ```
 
-The `key` variable in each function refers to the message's header, accessed via `msg->hdr.key`. These states are unique to an MSU's instance and the specifically mentioned key.
+The `key` variable in each function refers to the message's header, accessed via `msg->hdr.key`. These states are unique to an MSU's instance and the provided key, and should be freed when it is certain that the MSU will not be called again with the same key.
 
-More information to come...
+See [MSU message keys](MSU message keys) for more information on setting/generating keys.
 
 ## Message passing
 
@@ -42,15 +45,7 @@ These functions come in two varieties:
 
 2) `init_call_*` functions, which accept a message key. These functions are meant to be used when a message *first* enters the system, to do the initial call of an MSU. To call these, first generate the key that is to be associated with the message. Note that the key is *copied* once in the function, so a locally-scoped key is fine.
 
-Creation of a message key can be done as follows:
-```c
-struct msu_msg_key key;
-// This will be used as the seed for the key,
-// and can contain whatever info you need to 
-// identify the message
-struct whatever my_struct;
-seed_msg_key(&my_struct, sizeof(my_struct), &key);
-```
+See [MSU message keys](MSU message keys) for information on how to create a message key.
 
 ## Freeing MSU messages
 Note when creating an MSU that any data created within that MSU is not automatically freed. This means that if a message is created in one MSU, then passed to a second, the second MSU must explicitly free the message's data when appropriate.
