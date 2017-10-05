@@ -88,7 +88,7 @@ At the top of `runtime.mk`, a list of `MSU_APPLICATIONS` are defined. These appl
 
 For this purpose, you should modify the line to read:
 
-```Make
+```make
 MSU_APPLICATIONS = your_group
 ```
 
