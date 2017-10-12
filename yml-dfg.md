@@ -147,14 +147,14 @@ default_msus:
 
 msus:
     - <<: *default_msu
-      name: sock
+      name: sock_msu
       type: socket
       blocking_mode: blocking
       thread: 1
       init_data: "8081 500" # This initial data is passed to the MSU's init() function
 
     - <<: *default_msu
-      name: read
+      name: read_msu
       type: read
       thread: 2
       reps: 6 # This many copies of the MSU are created. If omitted, defaults to 1
@@ -162,14 +162,14 @@ msus:
               # threads 2 - 7 inclusive
 
     - <<: *default_msu
-      name: http
+      name: http_msu
       type: http
       thread: 8
       init_data: "192.168.0.5 9999 5000"
       reps: 1
 
     - <<: *default_msu
-      name: write
+      name: write_msu
       type: write
       thread: 9
 ```
@@ -180,11 +180,11 @@ msus:
 # Each route must be defined here. If multiple source MSUs should send to the same
 # route, put them as a list after 'from:' (e.g. from: [read, http])
 routes:
-    - from: sock
-      to: read
+    - from: sock_msu
+      to: read_msu
 
-    - from: read
-      to: http
+    - from: read_msu
+      to: http_msu
 
-    - from: http
-      to: write
+    - from: http_msu
+      to: write_msu
