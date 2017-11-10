@@ -1,4 +1,6 @@
 # DeDOS 
+Install documentation
+* [Dependencies] (dependent libraries)
 
 For information on writing MSUs, view:
 * [Writing MSUs](Writing-msus)
