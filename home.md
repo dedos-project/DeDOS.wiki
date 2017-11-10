@@ -1,4 +1,4 @@
-# DeDOS 
+# DeDOS
 
 For information on writing MSUs, view:
 * [Writing MSUs](Writing-msus)

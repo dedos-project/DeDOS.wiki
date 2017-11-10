@@ -1,4 +1,4 @@
-DeDos provides a unit testing framework to test functionality and memory-leaks in the provided source code. This unit testing framework can be used to test runtime, global controller, *and* MSU code.
+DeDos provides a test framework to test functionality and memory-leaks in the provided source code. This testing framework can be used to test runtime, global controller, *and* MSU code.
 
 Unit testing relies on the [Check](https://libcheck.github.io/check/) framework, and utilizes a subset of its test-case and assert functionality.
 
