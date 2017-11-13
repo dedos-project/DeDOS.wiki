@@ -1,20 +1,20 @@
 # Database
-```sh
-# apt-get install mariadb-server
+```bash
+$ apt-get install mariadb-server
 ```
 
 # Analytic
-```sh
-# apt-get install python-pip
-# pip install peewee
+```bash
+$ apt-get install python-pip
+$ pip install peewee
 ```
 
 # Runtime
-```sh
-# apt-get install gcc
-# apt-get install g++ # Final compilation is done with g++ to support MSUs written in C++
-# apt-get install libssl-dev   # For the webserver MSUs
-# apt-get install libpcre3-dev # For the webserver MSUs
+```bash
+$ apt-get install gcc
+$ apt-get install g++ # Final compilation is done with g++ to support MSUs written in C++
+$ apt-get install libssl-dev   # For the webserver MSUs
+$ apt-get install libpcre3-dev # For the webserver MSUs
 ```
 
 # Controller
