@@ -1,16 +1,16 @@
 # Database
-```bash
+```sh
 # apt-get install mariadb-server
 ```
 
 # Analytic
-```bash
+```sh
 # apt-get install python-pip
 # pip install peewee
 ```
 
 # Runtime
-```bash
+```sh
 # apt-get install gcc
 # apt-get install g++ # Final compilation is done with g++ to support MSUs written in C++
 # apt-get install libssl-dev   # For the webserver MSUs
