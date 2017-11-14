@@ -18,6 +18,9 @@ $ sudo apt-get install libpcre3-dev # For the webserver MSUs
 $ sudo apt-get install check # For unit tests
 ```
 
+```bash
+# apt-get install libgmp-dev
+```
 # Controller
 At the moment, the controller requires no additional dependencies
 
