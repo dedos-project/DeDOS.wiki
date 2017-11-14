@@ -11,6 +11,9 @@
 
 # Runtime
 
+```bash
+# apt-get install libgmp-dev
+```
 # Controller
 
 # GUI
