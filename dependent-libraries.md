@@ -1,33 +1,37 @@
-# Database
-```bash
-# apt-get install mariadb-server cmake 
-# wget https://dev.mysql.com/get/Downloads/Connector-C/mysql-connector-c-6.1.11-src.tar.gz && tar xzf mysql-connector-c-6.1.11-src.tar.gz && cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local/share/mysql && make && make install
-```
-
 # Analytic
-```bash
+```console
 # apt-get install python-pip
 # pip install peewee
 ```
 
 # Runtime
-```bash
-$ sudo apt-get install gcc
-$ sudo apt-get install g++ # Final compilation is done with g++ to support MSUs written in C++
-$ sudo apt-get install check        # For unit tests
+```console
+# apt-get install gcc
+# apt-get install g++    # Final compilation is done with g++ to support MSUs written in C++
+# apt-get install check  # For unit tests
 ```
 
-## Webserver MSUs
-```bash
-$ sudo apt-get install libssl-dev   # For the webserver MSUs
-$ sudo apt-get install libpcre3-dev # For the webserver MSUs
+### Webserver MSUs
+```console
+# apt-get install libssl-dev   
+# apt-get install libpcre3-dev
 ```
 
-## NDLog MSUs
-```bash
-$ sudo apt-get install libgmp-dev
+### NDLog MSUs
+```console
+# apt-get install libgmp-dev
 ```
 
 # Controller
 
+```console
+# apt-get install socat
+# apt-get install haproxy
+```
+
+### Database
+```console
+# apt-get install mariadb-server cmake 
+# wget https://dev.mysql.com/get/Downloads/Connector-C/mysql-connector-c-6.1.11-src.tar.gz && tar xzf mysql-connector-c-6.1.11-src.tar.gz && cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local/share/mysql && make && make install
+```
 # GUI
