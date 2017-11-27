@@ -1,7 +1,7 @@
 # DeDOS
 Install documentation
-* [Dependencies] (dependent-libraries)
-* [Database Configuration] (database-configuration)
+* [Dependencies](dependent-libraries)
+* [Database Configuration](database-configuration)
 
 For information on writing MSUs, view:
 * [Writing MSUs](Writing-msus)
