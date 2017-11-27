@@ -27,11 +27,22 @@ machines:
       <<: *dedos03
     - &rt2
       <<: *dedos04
+    - &db
+      <<: *dedos03
+
 
 global_ctl:
     <<: *gc
     port: 8090 # Port on which the controller listens
                # for runtime communication
+
+# Machine on which the statistics database is located
+database:
+    <<: *db
+    port: 3306
+    user: root
+    password: root
+    name: dedos
 
 runtimes:
     1:
