@@ -48,5 +48,6 @@ Import the following json configuration into Grafana: [DeDOS.json](/uploads/66a1
 
 ### Run DeDOS with Database
 When starting up the global controller, add flag `--init-db`
+
 **NOTE**: When `--init-db` is used, *any data in the database will be lost!* If you want to keep data between runs, use the `--db` flag instead.
 
