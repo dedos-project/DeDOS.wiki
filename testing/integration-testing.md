@@ -94,7 +94,7 @@ DEDOS_ADD_INTEGRATION_TEST_FN(start_request)
 DEDOS_ADD_INTEGRATION_TEST_FN(finish_request)
 DEDOS_END_INTEGRATION_TEST_LIST()
 ```
-** NOTE: ** This is an incomplete example. Variables such as the number of states in the MSU should also be tested.
+**NOTE:** This is an incomplete example. Variables such as the number of states in the MSU should also be tested.
 
 ## Caveats!
 
