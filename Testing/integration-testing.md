@@ -6,6 +6,8 @@ Each file in `test/integration_tests` should test one application setup -- that 
 
 Furthermore, each application built for DeDOS should ideally have one or more test for each request pattern that it can serve.
 
+Like [Unit testing](Testing/Unit-testing), integration tests rely on the [Check](https://libcheck.github.io/check/) framework. View Check documentation for lists of possible assertions within tests.
+
 ## Test files
 
 Each test should consist of three files:
