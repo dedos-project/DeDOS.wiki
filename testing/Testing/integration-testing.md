@@ -1,4 +1,4 @@
-#Integration Testing
+# Integration Testing
 
 Files placed in the directory `Dedos/test/integration_tests` are test suites that are run against entire DeDOS applications. They have the ability to stand up one or multiple runtimes, test within-runtime or inter-runtime communication, and inspect DeDOS internals, such as statistics or states.
 
