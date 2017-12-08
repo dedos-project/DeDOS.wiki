@@ -10,11 +10,11 @@ To enable this feature:
 
 Install Grafana. On Debian/Ubuntu, this looks like:
 ```shell
-$ wget https://grafanarel.s3.amazonaws.com/builds/grafana_3.1.1-1470047149_amd64.deb
-$ sudo apt-get install -y adduser libfontconfig
-$ sudo dpkg -i grafana_3.1.1-1470047149_amd64.deb
+wget https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana_4.6.2_amd64.deb
+sudo apt-get install -y adduser libfontconfig
+sudo dpkg -i grafana_4.6.2_amd64.deb
 ```
-(Alternate installation instructions available [here](http://docs.grafana.org/v3.1/installation/))
+(Alternate installation instructions available [here](http://docs.grafana.org/installation/))
 
 ### Database setup
 
