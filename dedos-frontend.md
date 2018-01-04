@@ -27,10 +27,15 @@ for your specific setup.
 
 ## Installation
 
-Installing the DeDOS frontend requires only the nodejs-legacy package, installable
-with
+Installing the DeDOS frontend requires only the nodejs-legacy package, installable with
 ```shell
-$ sudo apt-get install nodejs-legacy
+$sudo apt-get install nodejs-legacy
+```
+
+Once node-js is installed, install the necessary node packages by changing to the
+`frontend/` directory, and executing
+```shell
+$npm install
 ```
 
 ## Configuration
