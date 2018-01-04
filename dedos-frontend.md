@@ -3,7 +3,7 @@
 DeDOS comes equipped with a web frontend that allows for the running and visualization
 of DeDOS applications:
 
-![screenshot](grafana_screenshot.png)
+![screenshot](frontend_screenshot.png)
 
 ## Prerequisites
 
