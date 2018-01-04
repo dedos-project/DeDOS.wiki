@@ -44,7 +44,7 @@ Load the grafana admin page and create an account.
 Then, under Data Sources, add a MySQL data source named dedos pointing to the just-created database.
 
 ### Configure Grafana
-Import the following json configuration into Grafana: [DeDOS.json](/uploads/66a1f7ebd667562db2150c7b84718a2e/DeDOS-1511796016986.json)
+Import the following json configuration into Grafana: [DeDOS.json](grafana_config.json)
 
 ### Run DeDOS with Database
 When starting up the global controller, add flag `--init-db`
