@@ -2,7 +2,7 @@
 
 Grafana can be used to display real-time MSU and thread statistics on DeDOS.
 
-![Screenshot-2017-11-27_Grafana_-_DeDOS](/uploads/55e833cb894e4d4472b5444c3df698a1/Screenshot-2017-11-27_Grafana_-_DeDOS.png)
+![Screenshot-2017-11-27_Grafana_-_DeDOS](grafana_screenshot.png)
 
 To enable this feature:
 
