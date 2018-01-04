@@ -18,12 +18,20 @@ Finally, when starting the global controller, the webserver assumes that a datab
 (suitable for usage with grafana) has been installed and initialized. Follow
 the instructions [here](Database-Configuration) for database installation instructions.
 
-**Note:**: Modification of the configuration to remove the database usage from
+**Note:** Modification of the configuration to remove the database usage from
 the global controller is possible (and easy!). This option is explained below.
 
-**Note**: The sample dfgs provided in the repo assume controller and runtimes
+**Note:** The sample dfgs provided in the repo assume controller and runtimes
 running on ip addresses in the range 192.168.0.2-9. Modify the provided DFGS
 for your specific setup.
+
+## Installation
+
+Installing the DeDOS frontend requires only the nodejs-legacy package, installable
+with
+```shell
+$ sudo apt-get install nodejs-legacy
+```
 
 ## Configuration
 
@@ -78,3 +86,35 @@ These DFGs will be copied to the remote nodes for use in DeDOS's execution.
 runtime manually with a DFG to diagnose any potential issues before using the
 webserver. The webserver does not provide much diagnostic information for errors
 if starting the runtimes or global controller fails.
+
+## Usage
+
+To start the server, change directories to the `frontend/` repository directory,
+then run:
+```shell
+node server
+```
+This will start a server listening on port 8000.
+
+Once the server is started, navigate to the relevant webpage from a web browser.
+
+To load a new DFG, hit `LOAD`. This will provide you with a list of all
+dfgs in the configured folder with which DeDOS can be started.
+
+**Note:** If the webserver detects an already-running instance of the global
+controller on the IP address specified in the DFG, it will connect to that
+controller configuration instead. The controller can then be stopped with the
+`STOP` button, and the application can be reloaded to start anew.
+
+Once the appropriate DFG has been loaded, hit `START` to begin the application's
+execution.
+
+Finally, to clone or remove a new instance of an MSU, right click on the MSU's icon.
+
+**Note:** If the DFG specifies that an MSU cannot be cloned, or cannot be cloned
+on the specific machine, the action may do nothing.
+
+**Note:** If the global controller is configured to do dynamic scheduling,
+(`DYN_SCHED` in `global_controller.mk`), it may remove an unnecessary MSU
+before there is an opportunity for it to show up on the webpage. Set `DYN_SCHED=0`
+in the makefile to disable this feature.
