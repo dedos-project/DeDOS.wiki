@@ -1,7 +1,13 @@
 # Analytic
+If using pip:
 ```console
 # apt-get install python-pip
-# pip install peewee
+# apt-get install libmariadbclient-dev
+# pip install numpy scipy pandas pyyaml sqlalchemy mysql-python 
+```
+If using conda:
+```console
+# conda install numpy scipy pandas pyyaml sqlalchemy mysql-python
 ```
 
 # Runtime
@@ -15,6 +21,8 @@
 ```console
 # apt-get install libssl-dev   
 # apt-get install libpcre3-dev
+# apt-get install libzmq3-dev
+# apt-get install libxml2-dev
 ```
 
 ### NDLog MSUs
